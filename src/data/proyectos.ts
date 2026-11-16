@@ -14,6 +14,35 @@ export interface Proyecto {
 
 export const PROYECTOS: Proyecto[] = [
   {
+    nombre: "Terra Vista · NASA Space Apps Challenge 2026",
+    resumen: "Hackathon de la NASA con el equipo Logos: dónde ensayar en la Tierra una misión concreta a la Luna o a Marte.",
+    stack: ["Next.js", "TypeScript", "Three.js", "Datos de la NASA"],
+    imagen: "/proyectos/terra-vista.webp",
+    alt: "La Tierra con la Luna al lado y lugares análogos numerados; a la izquierda, el texto de la misión",
+    nota: "Captura de la web publicada",
+    href: "https://logos-space-apps-2026.vercel.app",
+    caso: {
+      problema: "Los mapas de análogos preguntan qué lugar se parece a la Luna. Nosotros preguntamos dónde se puede ensayar una misión concreta.",
+      hice: "En un equipo de cinco: web con globo 3D, cuatro misiones sacadas de campañas reales, cada lugar puntuado condición a condición y un modo para planificar una base sobre terreno real.",
+      reto: "Que cada número diga de dónde sale y separar lo validado con campañas reales de lo que solo está calculado.",
+      resultado: "Entregado a tiempo y publicado, con 19 regiones nuevas propuestas para investigar. No ganamos, pero nos llevamos el proyecto.",
+    },
+  },
+  {
+    nombre: "Kronos · More Than A Hack 2027 (Talent Arena)",
+    resumen: "Dice, fotograma a fotograma, qué equipo tiene el balón a partir del tracking de un partido de fútbol.",
+    stack: ["Python", "NumPy", "pandas", "Modelos de Markov"],
+    imagen: "/proyectos/kronos.webp",
+    alt: "Campo de fútbol visto desde arriba con jugadores rojos y azules y el balón; debajo, barras que comparan la predicción con la verdad",
+    nota: "Fotograma de un partido de datos abiertos (SkillCorner), no del reto",
+    caso: {
+      problema: "Un partido entero, 199.319 fotogramas, y el balón no se detecta el 41 % del tiempo.",
+      hice: "Un modelo oculto de Markov de tres estados (local, visitante, balón parado) decodificado con Viterbi, con tres pistas: cercanía al balón, forma de los equipos y señales de balón parado.",
+      reto: "Ajustar los 12 parámetros solo con otros partidos, sin usar ninguna etiqueta del partido del reto.",
+      resultado: "En 10 partidos reservados, la métrica del reto (spellF1) pasa de 0,408 a 0,528. Entrega el 17 de noviembre.",
+    },
+  },
+  {
     nombre: "Plataforma educativa de programación",
     resumen: "Juego para aprender Java y C programando un dron granjero. El código se compila de verdad.",
     stack: ["JavaScript", "Three.js", "Postgres", "Vercel"],

@@ -30,7 +30,7 @@ export const TECNICO = {
   stack: [
     { grupo: "Lenguajes", items: ["C", "Java", "Python", "JavaScript", "TypeScript", "SQL", "HTML y CSS"] },
     { grupo: "Web", items: ["Next.js", "React", "Tailwind CSS", "GSAP", "Three.js"] },
-    { grupo: "Datos y nube", items: ["PostgreSQL", "Supabase", "Redis", "Prisma", "Vercel"] },
+    { grupo: "Datos y nube", items: ["PostgreSQL", "Supabase", "Redis", "Prisma", "NumPy y pandas", "Vercel"] },
     { grupo: "Sistemas y herramientas", items: ["Linux", "Shell", "Git y GitHub", "APIs REST", "Ollama (IA local)"] },
   ],
   formacion: [
@@ -50,7 +50,7 @@ export const TECNICO = {
       texto: "Montaje y mantenimiento de equipos, redes, sistemas operativos y seguridad informática.",
     },
   ],
-  hackathons: "Me preparo para hackathons (NASA Space Apps y Talent Arena) con proyectos completos de un fin de semana.",
+  hackathons: "Hackathons: NASA Space Apps Challenge 2026 con el equipo Logos (Terra Vista) y More Than A Hack 2027 de Talent Arena con el equipo Kronos.",
 };
 
 export const SOBRE_MI = {
@@ -66,7 +66,8 @@ export const SOBRE_MI = {
     "Terminando Libft y preparando su defensa en 42.",
     "Cursando 1.º de DAM: programación, bases de datos y sistemas.",
     "Puliendo este portfolio y mis proyectos (plataforma educativa y vídeo automático).",
-    "Practicando con proyectos de un fin de semana para hackathons.",
+    "Acabo de hacer mi primer hackathon: NASA Space Apps Challenge 2026, con el equipo Logos.",
+    "Entregando Kronos, el reto de More Than A Hack 2027 (Talent Arena).",
   ],
   actualizado: "noviembre de 2026",
 };

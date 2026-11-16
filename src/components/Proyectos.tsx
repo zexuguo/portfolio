@@ -12,7 +12,7 @@ export default function Proyectos() {
         </Build>
         <Build className="mt-4">
           <p className="max-w-prose text-neutral-600 dark:text-neutral-300">
-            Cinco proyectos con su caso de estudio. Las imágenes son una captura pública, fotogramas propios y esquemas: no enseño datos reales de clientes, claves ni saldos.
+            Siete proyectos con su caso de estudio, los dos primeros de hackathons. Las imágenes son capturas públicas, fotogramas propios y esquemas: no enseño datos reales de clientes, claves ni saldos.
           </p>
         </Build>
         <Build className="mt-8">
