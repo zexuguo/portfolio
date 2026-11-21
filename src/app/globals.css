@@ -73,11 +73,13 @@ details[open] .mas { transform: rotate(45deg); }
 .cursor-anillo {
   position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none;
   width: 34px; height: 34px; border-radius: 999px;
-  border: 1px solid rgb(241 239 233 / 0.55);
+  border: 1px solid transparent;
   display: flex; align-items: center; justify-content: center;
-  transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1), background-color .3s, border-color .3s;
+  transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1), background-color .3s, opacity .25s;
   mix-blend-mode: difference;
 }
+/* en reposo no se ve: solo aparece sobre enlaces y elementos con etiqueta */
+.cursor-anillo[data-modo="normal"] { opacity: 0; width: 8px; height: 8px; }
 .cursor-anillo[data-modo="enlace"] { width: 56px; height: 56px; background: rgb(241 239 233 / 0.9); border-color: transparent; }
 .cursor-anillo[data-modo="etiqueta"] { width: 96px; height: 96px; background: var(--color-papel); border-color: transparent; mix-blend-mode: normal; }
 .cursor-etiqueta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-tinta); opacity: 0; transition: opacity .2s; white-space: nowrap; }
