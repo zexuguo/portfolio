@@ -71,3 +71,21 @@ export const SOBRE_MI = {
   ],
   actualizado: "noviembre de 2026",
 };
+
+/** Manifiesto (se lee palabra a palabra al hacer scroll). Las palabras entre *asteriscos* van en serif cursiva. */
+export const MANIFIESTO =
+  "Construyo aplicaciones web y herramientas *para pequeños negocios,* de la base de datos a la pantalla. Aprendo en *42 Barcelona* y en DAM, y casi todo lo que sé lo he aprendido *construyendo cosas que se usan.*";
+
+/** Cifras comprobables (salen de proyectos.ts y TECNICO). */
+export const CIFRAS = [
+  { n: 7, texto: "proyectos con caso de estudio" },
+  { n: 2, texto: "hackathons en 2026–2027" },
+  { n: 305, texto: "tests automáticos en mis proyectos" },
+  { n: 43, texto: "funciones de C en Libft (42)" },
+];
+
+/** Fotos reales (de LinkedIn). */
+export const FOTOS = {
+  evento: { src: "/fotos/evento.webp", alt: "Zexu Guo con los brazos cruzados en un evento tecnológico", pie: "En un evento tecnológico, Barcelona" },
+  pitch: { src: "/fotos/pitch.webp", alt: "Zexu Guo presentando con micrófono, junto a su equipo, ante el público de un hackathon", pie: "Presentando con el equipo Logos · NASA Space Apps Challenge 2026" },
+};

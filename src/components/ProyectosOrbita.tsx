@@ -33,7 +33,7 @@ export default function ProyectosOrbita() {
             key={p.nombre}
             href="#proyectos"
             tabIndex={-1}
-            className="orbita-carta pointer-events-auto absolute left-0 top-0 block overflow-hidden rounded-lg bg-white shadow-[0_12px_40px_-12px_rgba(0,0,0,0.35)] ring-1 ring-black/5"
+            className="orbita-carta pointer-events-auto absolute left-0 top-0 block overflow-hidden rounded-lg bg-tinta-2 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.8)] ring-1 ring-white/10"
             style={{ "--a": `${(360 / n) * i}deg` } as React.CSSProperties}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}

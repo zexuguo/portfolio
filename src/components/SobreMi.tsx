@@ -1,49 +1,67 @@
-import Build from "./Build";
-import ScrollStory from "./ScrollStory";
-import { SOBRE_MI } from "@/data/contenido";
+import Image from "next/image";
+import { FOTOS, SOBRE_MI } from "@/data/contenido";
 
+/** Bloque 5: quién hay detrás, con fotos reales. */
 export default function SobreMi() {
   return (
-    <section id="sobre-mi" className="scroll-mt-20 py-20">
-      <div className="mx-auto w-full max-w-[1080px] px-6">
-        <Build kind="text">
-          <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-neutral-600 dark:text-neutral-400">04 — Sobre mí</p>
-          <h2 className="titular text-neutral-900 dark:text-neutral-50">Quién hay detrás</h2>
-        </Build>
-        <Build className="mt-4">
-          <p className="max-w-prose text-neutral-600 dark:text-neutral-300">
-            Un recorrido corto por mí, parte a parte. Desliza para que la cámara pase de una a otra.
+    <section id="sobre-mi" aria-labelledby="sobre-titulo" className="scroll-mt-16 px-4 py-24 sm:px-6 md:px-10 md:py-40">
+      <h2 id="sobre-titulo" className="titular" data-reveal>
+        Quién hay <span className="acento">detrás</span>
+      </h2>
+
+      <div className="mt-16 grid gap-12 md:mt-24 md:grid-cols-12 md:gap-10">
+        <figure className="md:col-span-5">
+          <div data-imagen className="overflow-hidden rounded-[18px] bg-tinta-2">
+            <Image src={FOTOS.evento.src} alt={FOTOS.evento.alt} width={480} height={640} unoptimized className="aspect-[3/4] w-full object-cover" />
+          </div>
+          <figcaption className="mt-3 font-mono text-xs text-gris">{FOTOS.evento.pie}</figcaption>
+        </figure>
+
+        <div className="flex flex-col md:col-span-6 md:col-start-7">
+          <p className="text-[clamp(1.9rem,3.6vw,3.4rem)] font-light leading-[1.05] tracking-[-0.035em]" data-reveal>
+            Del hardware y las redes <span className="acento">al software.</span>
           </p>
-        </Build>
+          <p className="mt-8 text-lg leading-relaxed text-papel/75" data-reveal>{SOBRE_MI.texto}</p>
+
+          <div className="mt-14 grid gap-12 sm:grid-cols-2">
+            <div data-reveal>
+              <h3 className="meta">Fuera de la pantalla</h3>
+              <ul className="mt-5 space-y-4">
+                {SOBRE_MI.intereses.map((i) => (
+                  <li key={i.titulo}>
+                    <p>{i.titulo}</p>
+                    <p className="text-sm text-gris">{i.texto}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div data-reveal>
+              <h3 className="meta">Ahora mismo</h3>
+              <ul className="mt-5 space-y-3">
+                {SOBRE_MI.ahora.map((a) => (
+                  <li key={a} className="flex gap-3 text-[15px] leading-snug text-papel/85">
+                    <span aria-hidden="true" className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-papel/60" />
+                    {a}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 font-mono text-xs text-gris">Actualizado en {SOBRE_MI.actualizado}</p>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <ScrollStory />
-
-      <div className="mx-auto mt-16 grid w-full max-w-[1080px] gap-6 px-6 md:grid-cols-2">
-        <Build className="h-full">
-          <div className="h-full">
-            <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-neutral-600 dark:text-neutral-400">Lo que me gusta</h3>
-            <ul className="space-y-3">
-              {SOBRE_MI.intereses.map((i) => (
-                <li key={i.titulo}>
-                  <p className="font-medium text-neutral-900 dark:text-neutral-50">{i.titulo}</p>
-                  <p className="text-base text-neutral-600 dark:text-neutral-300">{i.texto}</p>
-                </li>
-              ))}
-            </ul>
+      <div className="mt-24 grid items-end gap-8 md:mt-40 md:grid-cols-12 md:gap-10">
+        <p className="text-[clamp(1.6rem,2.8vw,2.6rem)] font-light leading-[1.08] tracking-[-0.03em] md:col-span-4" data-reveal>
+          Aprendo mejor <span className="acento">con un plazo</span> y un equipo: por eso voy a hackathons.
+        </p>
+        {/* foto de 800 px: como mucho 7/12 del ancho para que no se vea borrosa */}
+        <figure className="md:col-span-7 md:col-start-6">
+          <div data-imagen className="overflow-hidden rounded-[18px] bg-tinta-2">
+            <Image src={FOTOS.pitch.src} alt={FOTOS.pitch.alt} width={800} height={600} unoptimized className="aspect-[4/3] w-full object-cover" />
           </div>
-        </Build>
-        <Build className="h-full">
-          <div className="h-full rounded-2xl border border-neutral-200 bg-neutral-100 p-5 dark:border-neutral-800 dark:bg-neutral-900">
-            <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-neutral-600 dark:text-neutral-400">Ahora estoy…</h3>
-            <ul className="list-disc space-y-2 pl-5 text-base leading-6 text-neutral-700 marker:text-indigo-600 dark:text-neutral-300 dark:marker:text-indigo-300">
-              {SOBRE_MI.ahora.map((a) => (
-                <li key={a}>{a}</li>
-              ))}
-            </ul>
-            <p className="mt-4 font-mono text-xs text-neutral-600 dark:text-neutral-400">Actualizado en {SOBRE_MI.actualizado}</p>
-          </div>
-        </Build>
+          <figcaption className="mt-3 font-mono text-xs text-gris">{FOTOS.pitch.pie}</figcaption>
+        </figure>
       </div>
     </section>
   );
