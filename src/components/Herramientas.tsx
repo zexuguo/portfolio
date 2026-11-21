@@ -16,7 +16,8 @@ export default function Herramientas() {
       </div>
 
       {/* cinta decorativa: la lista real está debajo */}
-      <div aria-hidden="true" className="mt-16 select-none space-y-2 overflow-hidden border-y border-filete py-6 md:mt-24">
+      <div aria-hidden="true" className="mt-16 select-none overflow-hidden border-y border-filete py-6 md:mt-24">
+        <div className="cinta-envoltura space-y-2">
         {filas.map((fila, f) => (
           <div key={f} className={`flex w-max ${f ? "cinta-inversa" : "cinta"}`}>
             {[0, 1].map((rep) => (
@@ -31,6 +32,7 @@ export default function Herramientas() {
             ))}
           </div>
         ))}
+      </div>
       </div>
 
       <div className="mt-16 grid gap-x-10 gap-y-10 px-4 sm:grid-cols-2 sm:px-6 md:mt-24 md:px-10 lg:grid-cols-4">

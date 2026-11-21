@@ -6,9 +6,9 @@ export default function Nav() {
     <header className="fixed inset-x-0 top-0 z-30 flex items-center justify-between px-4 py-2 text-white mix-blend-difference sm:px-6 md:px-10">
       <a href="#inicio" className="inline-flex min-h-11 items-center text-sm font-medium tracking-tight">Zexu Guo</a>
       <nav aria-label="Principal" className="flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.12em] sm:gap-8">
-        <a href="#trabajo" className={link}>Trabajo</a>
-        <a href="#sobre-mi" className={`${link} hidden min-[420px]:inline-flex`}>Sobre mí</a>
-        <a href="#contacto" className={link}>Contacto</a>
+        <a href="#trabajo" className={link} data-scramble>Trabajo</a>
+        <a href="#sobre-mi" className={`${link} hidden min-[420px]:inline-flex`} data-scramble>Sobre mí</a>
+        <a href="#contacto" className={link} data-scramble>Contacto</a>
       </nav>
     </header>
   );

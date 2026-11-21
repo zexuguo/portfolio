@@ -6,6 +6,7 @@ import Herramientas from "@/components/Herramientas";
 import SobreMi from "@/components/SobreMi";
 import Contacto from "@/components/Contacto";
 import Motion from "@/components/Motion";
+import Interacciones from "@/components/Interacciones";
 import { GITHUB, LINKEDIN, SITE_URL } from "@/data/contenido";
 
 /** Datos estructurados (schema.org) para buscadores. Sin email ni teléfono. */
@@ -38,6 +39,7 @@ export default function Home() {
       </main>
       <Contacto />
       <Motion />
+      <Interacciones />
     </>
   );
 }

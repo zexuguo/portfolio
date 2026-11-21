@@ -19,7 +19,7 @@
 }
 
 html { background: var(--color-tinta); color-scheme: dark; }
-body { background: var(--color-tinta); color: var(--color-papel); font-family: var(--font-sans); }
+body { background: var(--color-tinta); color: var(--color-papel); font-family: var(--font-sans); overflow-x: clip; }
 ::selection { background: var(--color-papel); color: var(--color-tinta); }
 
 /* Titulares de sección */
@@ -67,3 +67,32 @@ details[open] .mas { transform: rotate(45deg); }
   .carrusel[data-visible="0"] .carrusel-anillo { animation-play-state: paused; }
 }
 @keyframes carrusel-giro { to { transform: translateY(-50%) rotateX(-6deg) rotateY(-360deg); } }
+
+/* ── Micro-interacciones (Interacciones.tsx) ───────────────────────────── */
+/* Cursor seguidor: no sustituye al del sistema, lo acompaña. */
+.cursor-anillo {
+  position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none;
+  width: 34px; height: 34px; border-radius: 999px;
+  border: 1px solid rgb(241 239 233 / 0.55);
+  display: flex; align-items: center; justify-content: center;
+  transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1), background-color .3s, border-color .3s;
+  mix-blend-mode: difference;
+}
+.cursor-anillo[data-modo="enlace"] { width: 56px; height: 56px; background: rgb(241 239 233 / 0.9); border-color: transparent; }
+.cursor-anillo[data-modo="etiqueta"] { width: 96px; height: 96px; background: var(--color-papel); border-color: transparent; mix-blend-mode: normal; }
+.cursor-etiqueta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-tinta); opacity: 0; transition: opacity .2s; white-space: nowrap; }
+.cursor-anillo[data-modo="etiqueta"] .cursor-etiqueta { opacity: 1; }
+html:not(.con-cursor) .cursor-anillo { display: none; }
+
+/* Magnético: vuelve con muelle */
+[data-magnetic] { transition: transform .45s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+
+/* Inclinación con brillo que sigue al puntero */
+[data-tilt] { position: relative; transition: transform .6s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; }
+[data-tilt][data-activo] { transition: transform .12s linear; }
+[data-tilt]::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+  background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.14), transparent 45%);
+  opacity: 0; transition: opacity .4s;
+}
+[data-tilt][data-activo]::after { opacity: 1; }

@@ -31,16 +31,24 @@ export default function Trabajo() {
                 <p className="mt-5 max-w-[42ch] text-base leading-relaxed text-papel/75">{p.resumen}</p>
                 <p className="mt-5 font-mono text-xs leading-relaxed text-gris">{p.stack.join("  ·  ")}</p>
                 {p.href && (
-                  <a href={p.href} target="_blank" rel="noopener noreferrer" className="group mt-6 inline-flex min-h-11 w-fit items-center gap-2 border-b border-papel/40 text-sm transition-colors hover:border-papel">
+                  <a href={p.href} target="_blank" rel="noopener noreferrer" data-magnetic className="group mt-6 inline-flex min-h-11 w-fit items-center gap-2 border-b border-papel/40 text-sm transition-colors hover:border-papel">
                     Ver proyecto en vivo <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
                   </a>
                 )}
               </div>
 
               <figure className="md:col-span-8">
-                <div data-imagen className="overflow-hidden rounded-[18px] bg-tinta-2">
-                  <Image src={p.imagen} alt={p.alt} width={960} height={600} unoptimized className="aspect-[16/10] w-full object-cover" />
-                </div>
+                {(() => {
+                  const img = (
+                    <div data-imagen data-tilt className="overflow-hidden rounded-[18px] bg-tinta-2">
+                      <Image src={p.imagen} alt={p.alt} width={1280} height={800} unoptimized className="aspect-[16/10] w-full object-cover" />
+                    </div>
+                  );
+                  // con web publicada, la portada entera abre el proyecto
+                  return p.href ? (
+                    <a href={p.href} target="_blank" rel="noopener noreferrer" data-cursor="Abrir ↗" aria-label={`Abrir ${titulo} en una pestaña nueva`} className="block rounded-[18px]">{img}</a>
+                  ) : img;
+                })()}
                 <figcaption className="mt-3 font-mono text-xs text-gris">{p.nota}</figcaption>
 
                 {caso.length > 0 && (

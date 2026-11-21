@@ -87,6 +87,7 @@ export const CIFRAS = [
 /** Fotos reales (de LinkedIn). */
 export const FOTOS = {
   perfil: { src: "/fotos/perfil.webp", alt: "Retrato de Zexu Guo sonriendo, sobre fondo claro", pie: "Zexu Guo, Barcelona" },
+  eventoRetrato: { src: "/fotos/evento-retrato.webp", alt: "Zexu Guo con los brazos cruzados en un evento tecnológico", pie: "En un evento tecnológico, Barcelona" },
   evento: { src: "/fotos/evento.webp", alt: "Zexu Guo con los brazos cruzados en un evento tecnológico", pie: "En un evento tecnológico, Barcelona" },
   pitch: { src: "/fotos/pitch.webp", alt: "Zexu Guo presentando con micrófono, junto a su equipo, ante el público de un hackathon", pie: "Presentando con el equipo Logos · NASA Space Apps Challenge 2026" },
 };

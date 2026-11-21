@@ -15,7 +15,7 @@ export default function Contacto() {
 
       <a
         href={`mailto:${EMAIL}`}
-        className="group mt-12 inline-flex max-w-full items-center gap-3 break-all text-[clamp(1.4rem,4vw,3.5rem)] font-light tracking-[-0.03em] md:mt-16"
+        data-cursor="Escribir" className="group mt-12 inline-flex max-w-full items-center gap-3 break-all text-[clamp(1.4rem,4vw,3.5rem)] font-light tracking-[-0.03em] md:mt-16"
         data-reveal
       >
         <span className="border-b border-papel/40 transition-colors group-hover:border-papel">{EMAIL}</span>
@@ -24,15 +24,15 @@ export default function Contacto() {
 
       <div className="mt-10 flex flex-wrap gap-x-8 gap-y-2" data-reveal>
         <CopyEmail className={`${enlace} cursor-pointer`} />
-        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className={enlace}>LinkedIn <span aria-hidden="true">↗</span></a>
-        <a href={GITHUB} target="_blank" rel="noopener noreferrer" className={enlace}>GitHub <span aria-hidden="true">↗</span></a>
+        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" data-magnetic className={enlace}>LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href={GITHUB} target="_blank" rel="noopener noreferrer" data-magnetic className={enlace}>GitHub <span aria-hidden="true">↗</span></a>
         {CV_URL && <a href={CV_URL} className={enlace}>CV <span aria-hidden="true">↓</span></a>}
       </div>
 
       <div className="mt-28 grid grid-cols-2 gap-6 border-t border-filete py-8 md:mt-40 md:grid-cols-3">
         <p className="meta">© {new Date().getFullYear()} Zexu Guo</p>
         <p className="meta hidden text-center md:block">Barcelona · <Reloj /></p>
-        <a href="#inicio" className="meta justify-self-end hover:!text-papel">Volver arriba ↑</a>
+        <a href="#inicio" className="meta justify-self-end hover:!text-papel" data-scramble>Volver arriba ↑</a>
       </div>
     </footer>
   );

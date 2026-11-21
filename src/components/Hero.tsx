@@ -38,7 +38,7 @@ export default function Hero() {
         <p className="max-w-[19rem] text-base leading-snug text-papel md:text-lg">
           Desarrollador junior. Hago <span className="acento text-[1.15em]">aplicaciones web</span> de la base de datos a la pantalla.
         </p>
-        <a href="#trabajo" className="hidden min-h-11 shrink-0 items-center gap-2 rounded-full bg-papel px-5 text-sm font-medium text-tinta transition-transform duration-300 hover:scale-[1.03] sm:inline-flex">
+        <a href="#trabajo" data-magnetic className="hidden min-h-11 shrink-0 items-center gap-2 rounded-full bg-papel px-6 text-sm font-medium text-tinta sm:inline-flex">
           Ver trabajo <span aria-hidden="true">↓</span>
         </a>
       </div>

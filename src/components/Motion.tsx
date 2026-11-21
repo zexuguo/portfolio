@@ -58,6 +58,18 @@ export default function Motion() {
           onUpdate: () => { el.textContent = String(Math.round(o.v)); },
         });
       });
+
+      // 6. La cinta de herramientas se inclina con la velocidad del scroll y vuelve a 0 al parar
+      const inclinar = gsap.quickTo(".cinta-envoltura", "skewX", { duration: 0.5, ease: "power3.out" });
+      let quieto: gsap.core.Tween | null = null;
+      ScrollTrigger.create({
+        trigger: ".cinta-envoltura", start: "top bottom", end: "bottom top",
+        onUpdate: (st) => {
+          inclinar(gsap.utils.clamp(-9, 9, st.getVelocity() / -260));
+          quieto?.kill();
+          quieto = gsap.delayedCall(0.12, () => inclinar(0));
+        },
+      });
     });
 
     return () => mm.revert();
