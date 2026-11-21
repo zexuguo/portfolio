@@ -9,6 +9,8 @@ import { SECCIONES } from "@/data/contenido";
  */
 export default function IndiceTopicos() {
   const [activo, setActivo] = useState(0);
+  // en la portada manda el protagonista: el índice se aparta
+  const [portada, setPortada] = useState(true);
   const barras = useRef<(HTMLSpanElement | null)[]>([]);
   const barrasM = useRef<(HTMLSpanElement | null)[]>([]);
 
@@ -29,6 +31,7 @@ export default function IndiceTopicos() {
         if (barrasM.current[i]) barrasM.current[i]!.style.transform = sc;
       });
       setActivo(act);
+      setPortada(window.scrollY < window.innerHeight * 0.7);
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(calc); };
     calc();
@@ -41,7 +44,7 @@ export default function IndiceTopicos() {
 
   return (
     <>
-      <nav aria-label="Índice de la página" className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 min-[1400px]:block">
+      <nav aria-label="Índice de la página" className={`fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 transition-opacity duration-300 min-[1400px]:block ${portada ? "pointer-events-none opacity-0" : "opacity-100"}`}>
         <ol className="flex flex-col items-end gap-3">
           {SECCIONES.map((s, i) => (
             <li key={s.id}>
@@ -58,7 +61,7 @@ export default function IndiceTopicos() {
         </ol>
       </nav>
 
-      <nav aria-label="Índice de la página" className="fixed bottom-3 left-1/2 z-40 -translate-x-1/2 min-[1400px]:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+      <nav aria-label="Índice de la página" className={`fixed bottom-3 left-1/2 z-40 -translate-x-1/2 transition-opacity duration-300 min-[1400px]:hidden ${portada ? "pointer-events-none opacity-0" : "opacity-100"}`} style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
         <div className="flex items-center gap-3 rounded-full border border-neutral-200 bg-white/90 px-3 py-1.5 shadow-md backdrop-blur dark:border-neutral-700 dark:bg-neutral-900/90">
           <span className="hidden min-w-[5.5rem] font-mono min-[360px]:block text-xs uppercase tracking-[0.1em] text-neutral-900 dark:text-neutral-50" aria-hidden="true">{SECCIONES[activo].label}</span>
           <ol className="flex items-center">

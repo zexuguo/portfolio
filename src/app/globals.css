@@ -44,3 +44,24 @@ body {
 @keyframes build-seguro {
   to { opacity: 1; }
 }
+
+/* Titulares de sección a escala grande (criterio «web inmersiva»: o diminuto o enorme). */
+.titular {
+  font-size: clamp(2.75rem, 8vw, 7rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  padding-bottom: 0.08em;
+}
+
+/* Anillo 3D de proyectos en la portada (ProyectosOrbita).
+   --giro gira el anillo y, en sentido contrario, cada carta: así siempre miran de frente (nunca en espejo). */
+@property --giro { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+.orbita { --ancho: clamp(110px, 13vw, 200px); --radio: calc(var(--ancho) * 2.7); }
+.orbita-anillo { width: var(--ancho); height: calc(var(--ancho) * 0.625); transform: translateY(-50%) rotateX(-10deg) rotateY(calc(var(--giro) * -1)); }
+.orbita-carta { width: var(--ancho); height: calc(var(--ancho) * 0.625); transform: rotateY(var(--a)) translateZ(var(--radio)) rotateY(calc(var(--giro) - var(--a))); }
+@media (prefers-reduced-motion: no-preference) {
+  .orbita-anillo { animation: orbita-giro 48s linear infinite; }
+  .orbita[data-visible="0"] .orbita-anillo { animation-play-state: paused; }
+}
+@keyframes orbita-giro { to { --giro: 360deg; } }

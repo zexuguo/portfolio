@@ -20,7 +20,7 @@ const PERSONA = JSON.stringify({
   knowsAbout: ["Java", "C", "JavaScript", "Python", "Next.js", "PostgreSQL"],
 }).replace(/</g, "\\u003c");
 
-const link = "inline-flex min-h-11 items-center text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-colors";
+const link = "inline-flex min-h-11 items-center opacity-70 hover:opacity-100 transition-opacity";
 
 export default function Home() {
   return (
@@ -35,8 +35,9 @@ export default function Home() {
       <SwarmCursors />
       <ParadasScroll />
       <IndiceTopicos />
-      <header className="fixed left-0 right-0 top-0 z-20 flex items-center justify-between border-b border-neutral-200/60 bg-neutral-50/70 px-4 py-1 backdrop-blur-md dark:border-neutral-800/60 dark:bg-neutral-950/70 sm:px-6 md:px-10">
-        <a href="#presentacion" className="inline-flex min-h-11 items-center font-mono text-sm tracking-tight text-neutral-800 dark:text-neutral-200">Zexu Guo</a>
+      {/* Menú flotante sin barra; mix-blend-difference lo mantiene legible sobre claro y oscuro */}
+      <header className="fixed left-0 right-0 top-0 z-20 flex items-center justify-between px-4 py-2 text-white mix-blend-difference sm:px-6 md:px-10">
+        <a href="#presentacion" className="inline-flex min-h-11 items-center text-sm font-semibold tracking-tight">Zexu Guo</a>
         <nav aria-label="Principal" className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.08em] sm:gap-6 sm:tracking-[0.15em]">
           <a href="#proyectos" className={`${link} hidden min-[400px]:inline-flex`}>Proyectos</a>
           {CV_URL && <a href={CV_URL} className={link}>CV</a>}

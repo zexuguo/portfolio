@@ -12,7 +12,7 @@ export default function Contacto() {
       <div className="mx-auto w-full max-w-[1080px] border-t border-neutral-200 pt-12 dark:border-neutral-800">
         <Build kind="text">
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-neutral-600 dark:text-neutral-400">05 — Contacto</p>
-          <h2 className="text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50 md:text-4xl">Hablemos</h2>
+          <h2 className="titular text-neutral-900 dark:text-neutral-50">Hablemos</h2>
         </Build>
         <Build className="mt-4">
           <p className="max-w-prose text-neutral-600 dark:text-neutral-300">

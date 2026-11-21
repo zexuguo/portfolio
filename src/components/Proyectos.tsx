@@ -8,7 +8,7 @@ export default function Proyectos() {
       <div className="mx-auto w-full max-w-[1080px]">
         <Build kind="text">
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-neutral-600 dark:text-neutral-400">03 — Lo que construyo</p>
-          <h2 className="text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50 md:text-4xl">Proyectos</h2>
+          <h2 className="titular text-neutral-900 dark:text-neutral-50">Proyectos</h2>
         </Build>
         <Build className="mt-4">
           <p className="max-w-prose text-neutral-600 dark:text-neutral-300">
