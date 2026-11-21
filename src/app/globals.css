@@ -56,14 +56,14 @@ summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
 details[open] .mas { transform: rotate(45deg); }
 
-/* Anillo 3D de proyectos en la portada (ProyectosOrbita).
-   --giro gira el anillo y, en sentido contrario, cada carta: así siempre miran de frente (nunca en espejo). */
-@property --giro { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
-.orbita { --ancho: clamp(110px, 12vw, 190px); --radio: calc(var(--ancho) * 2.8); }
-.orbita-anillo { width: var(--ancho); height: calc(var(--ancho) * 0.625); transform: translateY(-50%) rotateX(-10deg) rotateY(calc(var(--giro) * -1)); }
-.orbita-carta { width: var(--ancho); height: calc(var(--ancho) * 0.625); transform: rotateY(var(--a)) translateZ(var(--radio)) rotateY(calc(var(--giro) - var(--a))); }
+/* Carrusel de fondo de la portada (CarruselFondo): 3 cilindros de portadas que cubren la pantalla.
+   10 paneles por fila: radio ≈ 1,66 × ancho para que se toquen. */
+.carrusel { --ancho: clamp(200px, 22vw, 380px); --radio: calc(var(--ancho) * 1.66); }
+.carrusel-anillo { width: var(--ancho); height: calc(var(--ancho) * 0.625); margin-left: calc(var(--ancho) / -2); transform: translateY(-50%) rotateX(-6deg) rotateY(0deg); }
+.carrusel-panel { width: var(--ancho); height: calc(var(--ancho) * 0.625); }
 @media (prefers-reduced-motion: no-preference) {
-  .orbita-anillo { animation: orbita-giro 56s linear infinite; }
-  .orbita[data-visible="0"] .orbita-anillo { animation-play-state: paused; }
+  .carrusel-anillo { animation: carrusel-giro 70s linear infinite; }
+  .carrusel-inverso { animation-direction: reverse; }
+  .carrusel[data-visible="0"] .carrusel-anillo { animation-play-state: paused; }
 }
-@keyframes orbita-giro { to { --giro: 360deg; } }
+@keyframes carrusel-giro { to { transform: translateY(-50%) rotateX(-6deg) rotateY(-360deg); } }

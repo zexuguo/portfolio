@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { FOTOS } from "@/data/contenido";
 
 /**
- * Protagonista de la portada: tu foto recortada delante del nombre gigante.
- * La foto se inclina hacia el ratón y se aleja con el scroll; el nombre hace parallax opuesto.
- * Solo transform; con prefers-reduced-motion queda quieta.
+ * Centro de la portada: el nombre gigante y tu foto en un marco de arco (sin recortar:
+ * una foto real enmarcada se ve más profesional que un recorte casero).
+ * El marco se inclina hacia el ratón y el nombre hace parallax opuesto. Solo transform;
+ * con prefers-reduced-motion queda quieto.
  */
 export default function HeroFigura({ nombre }: { nombre: string }) {
   const fig = useRef<HTMLDivElement>(null);
@@ -21,8 +23,8 @@ export default function HeroFigura({ nombre }: { nombre: string }) {
       x += (tx - x) * 0.08;
       y += (ty - y) * 0.08;
       const s = Math.min(window.scrollY / window.innerHeight, 1);
-      f.style.transform = `translate3d(${x * 14}px, ${s * 80}px, 0) rotateY(${x * 6}deg) rotateX(${-y * 3}deg) scale(${1 - s * 0.06})`;
-      t.style.transform = `translate3d(${-x * 22}px, ${s * -60 + -y * 8}px, 0)`;
+      f.style.transform = `translate3d(${x * 10}px, ${s * 60}px, 0) rotateY(${x * 8}deg) rotateX(${-y * 6}deg)`;
+      t.style.transform = `translate3d(${-x * 24}px, ${s * -80 + -y * 10}px, 0)`;
       raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(tick) : 0;
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
@@ -46,7 +48,7 @@ export default function HeroFigura({ nombre }: { nombre: string }) {
       <div
         ref={txt}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[36svh] select-none whitespace-nowrap text-center text-[21vw] font-light leading-[0.8] tracking-[-0.06em] text-papel will-change-transform md:top-[17svh] md:text-[18.5vw]"
+        className="pointer-events-none absolute inset-x-0 top-[24svh] select-none whitespace-nowrap text-center text-[21vw] font-light leading-[0.8] tracking-[-0.06em] text-papel will-change-transform md:top-[18svh] md:text-[18.5vw]"
       >
         {/* cada letra sube desde su máscara en la entrada (Motion) */}
         <span className="inline-block overflow-hidden pb-[0.06em] align-top">
@@ -56,20 +58,19 @@ export default function HeroFigura({ nombre }: { nombre: string }) {
         </span>
       </div>
 
-      {/* halo suave detrás de la cabeza: da profundidad sin añadir color */}
-      <div aria-hidden="true" className="intro-foto pointer-events-none absolute left-1/2 top-[58svh] h-[70svh] w-[70svh] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(241_239_233/0.10),transparent)]" />
-
-      <div className="intro-foto absolute inset-x-0 bottom-0 flex justify-center [perspective:1200px]">
-        <div ref={fig} className="aspect-square h-[min(64svh,125vw)] will-change-transform md:h-[min(72svh,46vw)]">
-          <Image
-            src="/figura/retrato.webp"
-            alt="Foto de Zexu Guo sonriendo"
-            width={800}
-            height={800}
-            priority
-            unoptimized
-            className="h-full w-full object-contain object-bottom"
-          />
+      <div className="intro-foto absolute inset-x-0 top-[44svh] flex justify-center [perspective:1400px] md:top-[38svh]">
+        <div ref={fig} className="will-change-transform">
+          <div className="relative w-[min(56vw,34svh)] overflow-hidden rounded-t-full rounded-b-[22px] bg-tinta-2 shadow-[0_40px_90px_-20px_rgba(0,0,0,0.95)] ring-1 ring-white/15 md:w-[min(22vw,36svh)]">
+            <Image
+              src={FOTOS.evento.src}
+              alt={FOTOS.evento.alt}
+              width={480}
+              height={640}
+              priority
+              unoptimized
+              className="aspect-[3/4] w-full origin-[36%_60%] scale-[1.5] object-cover"
+            />
+          </div>
         </div>
       </div>
     </>

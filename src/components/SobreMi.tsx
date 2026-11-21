@@ -12,9 +12,9 @@ export default function SobreMi() {
       <div className="mt-16 grid gap-12 md:mt-24 md:grid-cols-12 md:gap-10">
         <figure className="md:col-span-5">
           <div data-imagen className="overflow-hidden rounded-[18px] bg-tinta-2">
-            <Image src={FOTOS.evento.src} alt={FOTOS.evento.alt} width={480} height={640} unoptimized className="aspect-[3/4] w-full object-cover" />
+            <Image src={FOTOS.perfil.src} alt={FOTOS.perfil.alt} width={800} height={800} unoptimized className="aspect-[4/5] w-full object-cover object-top" />
           </div>
-          <figcaption className="mt-3 font-mono text-xs text-gris">{FOTOS.evento.pie}</figcaption>
+          <figcaption className="mt-3 font-mono text-xs text-gris">{FOTOS.perfil.pie}</figcaption>
         </figure>
 
         <div className="flex flex-col md:col-span-6 md:col-start-7">
