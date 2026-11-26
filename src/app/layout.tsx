@@ -33,6 +33,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "dark",
   themeColor: "#0b0b0a",
+  // pinta bajo la muesca del iPhone; el menú se aparta con env(safe-area-inset-*)
+  viewportFit: "cover",
 };
 
 /**

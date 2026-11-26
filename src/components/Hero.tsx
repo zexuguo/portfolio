@@ -17,6 +17,9 @@ export default function Hero() {
       {/* velo: oscurece el carrusel arriba, abajo y en el centro para que el nombre y la foto se lean */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,var(--color-tinta)_0%,rgb(11_11_10/0.35)_28%,rgb(11_11_10/0.35)_72%,var(--color-tinta)_100%)]" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(42%_50%_at_50%_52%,rgb(11_11_10/0.7),transparent)]" />
+      {/* móvil: las etiquetas de arriba caen sobre la primera fila del carrusel; se oscurece esa franja */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[30svh] bg-[linear-gradient(to_bottom,var(--color-tinta)_45%,transparent)] md:hidden" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[24svh] bg-[linear-gradient(to_top,var(--color-tinta)_40%,transparent)] md:hidden" />
 
       <HeroFigura nombre="Zexu Guo" />
 

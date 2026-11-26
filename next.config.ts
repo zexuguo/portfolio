@@ -27,6 +27,12 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+      {
+        // Tarjeta de contacto (botón «Guardar contacto», pensado para la pegatina NFC):
+        // con este tipo, el móvil ofrece añadirla a la agenda en vez de mostrar texto.
+        source: "/zexu-guo.vcf",
+        headers: [{ key: "Content-Type", value: "text/vcard; charset=utf-8" }],
+      },
     ];
   },
 };

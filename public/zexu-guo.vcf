@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Guo;Zexu;;;
+FN:Zexu Guo
+TITLE:Desarrollador junior
+EMAIL;TYPE=INTERNET:zexuguo34@gmail.com
+URL:https://portfolio-eta-flame-qgz8fcktoj.vercel.app
+URL;TYPE=LinkedIn:https://www.linkedin.com/in/zexu-guo-b4517740a/
+URL;TYPE=GitHub:https://github.com/zexuguo
+ADR;TYPE=WORK:;;;Barcelona;;;España
+NOTE:Busco prácticas o un primer puesto junior en remoto.
+END:VCARD

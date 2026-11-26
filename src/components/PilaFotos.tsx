@@ -52,7 +52,8 @@ export default function PilaFotos() {
 
   return (
     <figure className="select-none">
-      <div className="relative aspect-[4/5]" data-cursor="Arrastra">
+      {/* mx-3 en móvil: la foto de atrás va girada y asomaba 5 px por la derecha de la pantalla */}
+      <div className="relative mx-3 aspect-[4/5] md:mx-0" data-cursor="Arrastra">
         {orden.slice().reverse().map((idx) => {
           const pos = orden.indexOf(idx);
           const arriba = pos === 0;

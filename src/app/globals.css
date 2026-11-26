@@ -18,8 +18,19 @@
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
 }
 
-html { background: var(--color-tinta); color-scheme: dark; }
+/* overflow-x: clip también en html: en iOS el de body solo no evita que la página baile de lado */
+html { background: var(--color-tinta); color-scheme: dark; overflow-x: clip; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
 body { background: var(--color-tinta); color: var(--color-papel); font-family: var(--font-sans); overflow-x: clip; }
+
+/* Táctil: el toque responde al instante (sin espera de doble toque) y mantener pulsado
+   un botón no selecciona su texto. El texto normal sigue siendo seleccionable. */
+a, button, summary, [role="button"] { touch-action: manipulation; }
+button, summary { -webkit-user-select: none; user-select: none; }
+/* respuesta al pulsar en táctil (el ratón ya tiene sus efectos de hover) */
+@media (hover: none) {
+  a, button, summary { transition: opacity .12s ease-out; }
+  a:active, button:active, summary:active { opacity: .6; }
+}
 ::selection { background: var(--color-papel); color: var(--color-tinta); }
 
 /* Titulares de sección */

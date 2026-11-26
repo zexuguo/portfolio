@@ -34,15 +34,19 @@ export default function Motion() {
         scrollTrigger: { trigger: ".manifiesto", start: "top 78%", end: "bottom 45%", scrub: 0.6 },
       });
 
-      // 4. Imágenes: se abren al entrar y hacen parallax por dentro
+      // 4. Imágenes: se abren al entrar y hacen parallax por dentro.
+      //    En móvil, más suave: con recorte y zoom grandes el título de cada portada salía cortado.
+      const estrecho = window.matchMedia("(max-width: 767px)").matches;
+      const recorte = estrecho ? "inset(5% 3% 5% 3% round 18px)" : "inset(12% 6% 12% 6% round 18px)";
+      const zoom = estrecho ? { desde: 1.08, hasta: 1.04, y: 1.5 } : { desde: 1.15, hasta: 1.02, y: 4 };
       gsap.utils.toArray<HTMLElement>("[data-imagen]").forEach((el) => {
-        gsap.fromTo(el, { clipPath: "inset(12% 6% 12% 6% round 18px)" }, {
+        gsap.fromTo(el, { clipPath: recorte }, {
           clipPath: "inset(0% 0% 0% 0% round 18px)", ease: "none",
-          scrollTrigger: { trigger: el, start: "top 96%", end: "top 40%", scrub: 0.6 },
+          scrollTrigger: { trigger: el, start: "top 96%", end: estrecho ? "top 65%" : "top 40%", scrub: 0.6 },
         });
         const img = el.querySelector("img");
-        if (img) gsap.fromTo(img, { scale: 1.15, yPercent: -4 }, {
-          scale: 1.02, yPercent: 4, ease: "none",
+        if (img) gsap.fromTo(img, { scale: zoom.desde, yPercent: -zoom.y }, {
+          scale: zoom.hasta, yPercent: zoom.y, ease: "none",
           scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
         });
       });
