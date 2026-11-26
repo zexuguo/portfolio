@@ -28,3 +28,12 @@ npm run dev     # http://localhost:3000
 npm run build
 npm run lint
 ```
+
+## Idiomas
+
+La web está en 10 idiomas: es (original), en, zh, ca, fr, de, it, pt, ja y ko. Cada uno tiene su ruta (`/en`, `/zh`…) y se genera como página estática.
+
+- **Textos**: `src/i18n/diccionarios/<código>.ts`. La forma está en `src/i18n/tipos.ts`, así que si falta un texto en algún idioma el build falla. Lo que va entre `*asteriscos*` sale en cursiva serif.
+- **Datos que no se traducen** (email, enlaces, imágenes, cifras): `src/data/contenido.ts` y `src/data/proyectos.ts`.
+- **Idioma al entrar por `/`**: lo decide `src/proxy.ts`. Primero mira el idioma elegido en el selector (cookie `idioma`), luego el del navegador, y si no tenemos ninguno de esos usa inglés.
+- **Añadir un idioma**: añadirlo en `src/i18n/config.ts`, crear su diccionario e importarlo en `src/i18n/index.ts`.

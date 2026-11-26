@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { FOTOS } from "@/data/contenido";
 
 /**
  * Centro de la portada: el nombre gigante y tu foto en un marco de arco (sin recortar:
@@ -10,7 +9,7 @@ import { FOTOS } from "@/data/contenido";
  * El marco se inclina hacia el ratón y el nombre hace parallax opuesto. Solo transform;
  * con prefers-reduced-motion queda quieto.
  */
-export default function HeroFigura({ nombre }: { nombre: string }) {
+export default function HeroFigura({ nombre, foto }: { nombre: string; foto: { src: string; alt: string } }) {
   const fig = useRef<HTMLDivElement>(null);
   const txt = useRef<HTMLDivElement>(null);
 
@@ -84,8 +83,8 @@ export default function HeroFigura({ nombre }: { nombre: string }) {
         <div ref={fig} className="will-change-transform">
           <div className="relative w-[min(56vw,34svh)] overflow-hidden rounded-t-full rounded-b-[22px] bg-tinta-2 shadow-[0_40px_90px_-20px_rgba(0,0,0,0.95)] ring-1 ring-white/15 md:w-[min(22vw,36svh)]">
             <Image
-              src={FOTOS.eventoRetrato.src}
-              alt={FOTOS.eventoRetrato.alt}
+              src={foto.src}
+              alt={foto.alt}
               width={600}
               height={800}
               priority

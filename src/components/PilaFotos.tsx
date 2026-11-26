@@ -2,12 +2,8 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { FOTOS } from "@/data/contenido";
 
-const PILA = [
-  { ...FOTOS.perfil, pos: "50% 25%" },
-  { ...FOTOS.evento, pos: "38% 40%" },
-];
+type Foto = { src: string; alt: string; pie: string; pos: string };
 const GIROS = [-2, 5];
 const UMBRAL = 90; // px para lanzar la foto al fondo
 
@@ -15,7 +11,7 @@ const UMBRAL = 90; // px para lanzar la foto al fondo
  * Pila de fotos reales: arrastra la de arriba (o pulsa «Siguiente») y se va al fondo.
  * Con teclado: el botón hace lo mismo. Con reduced-motion no hay giros ni vuelo.
  */
-export default function PilaFotos() {
+export default function PilaFotos({ fotos: PILA, textos }: { fotos: Foto[]; textos: { arrastra: string; siguiente: string } }) {
   const [orden, setOrden] = useState(() => PILA.map((_, i) => i));
   const [arrastre, setArrastre] = useState({ x: 0, y: 0, activo: false });
   const [volando, setVolando] = useState<number | null>(null);
@@ -53,7 +49,7 @@ export default function PilaFotos() {
   return (
     <figure className="select-none">
       {/* mx-3 en móvil: la foto de atrás va girada y asomaba 5 px por la derecha de la pantalla */}
-      <div className="relative mx-3 aspect-[4/5] md:mx-0" data-cursor="Arrastra">
+      <div className="relative mx-3 aspect-[4/5] md:mx-0" data-cursor={textos.arrastra}>
         {orden.slice().reverse().map((idx) => {
           const pos = orden.indexOf(idx);
           const arriba = pos === 0;
@@ -87,7 +83,7 @@ export default function PilaFotos() {
           {String(orden[0] + 1).padStart(2, "0")} / 0{PILA.length} — {actual.pie}
         </figcaption>
         <button type="button" onClick={() => siguiente(1)} data-magnetic className="inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-filete px-4 text-sm hover:border-papel/50">
-          Siguiente foto <span aria-hidden="true">→</span>
+          {textos.siguiente} <span aria-hidden="true">→</span>
         </button>
       </div>
     </figure>

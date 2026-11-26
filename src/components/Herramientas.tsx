@@ -1,7 +1,9 @@
-import { TECNICO } from "@/data/contenido";
+import ConAcento from "./ConAcento";
+import type { Diccionario } from "@/i18n/tipos";
 
 /** Bloque 4: herramientas (cinta en movimiento + lista legible) y formación en filas. */
-export default function Herramientas() {
+export default function Herramientas({ t }: { t: Diccionario }) {
+  const TECNICO = t.tecnico;
   const todas = TECNICO.stack.flatMap((g) => g.items);
   const mitad = Math.ceil(todas.length / 2);
   const filas = [todas.slice(0, mitad), todas.slice(mitad)];
@@ -10,7 +12,7 @@ export default function Herramientas() {
     <section id="herramientas" aria-labelledby="herramientas-titulo" className="scroll-mt-16 py-24 md:py-40">
       <div className="px-4 sm:px-6 md:px-10">
         <h2 id="herramientas-titulo" className="titular" data-reveal>
-          Con qué <span className="acento">trabajo</span>
+          <ConAcento texto={t.ui.herramientasTitulo} />
         </h2>
         <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-papel/75" data-reveal>{TECNICO.intro}</p>
       </div>
@@ -47,7 +49,7 @@ export default function Herramientas() {
       </div>
 
       <div className="mt-24 px-4 sm:px-6 md:mt-36 md:px-10">
-        <h3 className="meta mb-6">Formación</h3>
+        <h3 className="meta mb-6">{t.ui.formacion}</h3>
         <ul>
           {TECNICO.formacion.map((f) => (
             <li key={f.titulo} className="grid gap-3 border-t border-filete py-8 md:grid-cols-12 md:gap-10" data-reveal>

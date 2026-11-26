@@ -109,3 +109,18 @@ html:not(.con-cursor) .cursor-anillo { display: none; }
   opacity: 0; transition: opacity .4s;
 }
 [data-tilt][data-activo]::after { opacity: 1; }
+
+/*
+ * Chino, japonés y coreano: Geist e Instrument Serif no tienen esos caracteres, así que se usan
+ * las fuentes del sistema. Sin cursiva (los ideogramas inclinados a la fuerza se ven rotos) y sin
+ * el interletrado negativo de los titulares, que los apelotona. El acento se marca con el color.
+ */
+:root:lang(zh) { --font-cjk: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei"; }
+:root:lang(ja) { --font-cjk: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo; }
+:root:lang(ko) { --font-cjk: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic"; }
+:root:is(:lang(zh), :lang(ja), :lang(ko)) body { font-family: var(--font-geist-sans), var(--font-cjk), sans-serif; }
+:root:is(:lang(zh), :lang(ja), :lang(ko)) :is(.titular, .acento, h1, h2, h3, p, .manifiesto) { letter-spacing: 0; }
+:root:is(:lang(zh), :lang(ja), :lang(ko)) .acento { font-family: var(--font-geist-sans), var(--font-cjk), sans-serif; font-style: normal; font-weight: 500; color: color-mix(in oklab, var(--color-papel) 62%, var(--color-gris)); }
+:root:is(:lang(zh), :lang(ja), :lang(ko)) .titular { line-height: 1.05; }
+/* los saltos de línea respetan palabras en japonés y coreano (no cortan a mitad) */
+:root:is(:lang(ja), :lang(ko)) p { word-break: keep-all; overflow-wrap: anywhere; }
