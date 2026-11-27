@@ -59,10 +59,10 @@ const en: Diccionario = {
     intro:
       "I started out with hardware and networks and gradually moved into software, so I'm just as comfortable with a database as with a Linux server. Most of what I know I've learned building real projects.",
     stack: [
-      { grupo: "Languages", items: ["C", "Java", "Python", "JavaScript", "TypeScript", "SQL", "HTML & CSS"] },
+      { grupo: "Languages", items: ["C", "C++", "Java", "Python", "JavaScript", "TypeScript", "SQL", "HTML & CSS"] },
       { grupo: "Web", items: ["Next.js", "React", "Tailwind CSS", "GSAP", "Three.js"] },
       { grupo: "Data & cloud", items: ["PostgreSQL", "Supabase", "Redis", "Prisma", "NumPy & pandas", "Vercel"] },
-      { grupo: "Systems & tools", items: ["Linux", "Shell", "Git & GitHub", "REST APIs", "Ollama (local AI)"] },
+      { grupo: "Systems & tools", items: ["Linux", "Shell", "Git & GitHub", "REST APIs", "Ollama (local AI)", "ESP32 (PlatformIO)"] },
     ],
     formacion: [
       {
@@ -94,6 +94,7 @@ const en: Diccionario = {
       { titulo: "Sport", texto: "Training for triathlon: gym, running and cycling." },
     ],
     ahora: [
+      "Building Clawd, an ESP32-S3 desk pet that follows Claude Code.",
       "Finishing Libft and preparing its evaluation at 42.",
       "In my first year of DAM: programming, databases and systems.",
       "Polishing this portfolio and my projects (education platform and automated video).",
@@ -136,6 +137,19 @@ const en: Diccionario = {
         hice: "A three-state hidden Markov model (home, away, dead ball) decoded with Viterbi, using three cues: proximity to the ball, team shape and set-piece signals.",
         reto: "Tuning the 12 parameters using other matches only, without a single label from the challenge match.",
         resultado: "On 10 held-out matches, the challenge metric (spellF1) goes from 0.408 to 0.528. Submission on 17 November.",
+      },
+    },
+    clawd: {
+      nombre: "Clawd · ESP32 desk pet",
+      resumen: "A 2.8″ screen with an ESP32-S3 that shows what Claude Code is doing and lets me approve its permission requests without going back to the computer.",
+      stack: ["C++", "ESP32-S3", "Python", "Whisper", "3D printing"],
+      alt: "Clawd cover: the board inside its orange frame, with Claude Code's pixel-art crab on the screen",
+      nota: "Cover: real screenshot of the board's display",
+      caso: {
+        problema: "Stepping away from the computer without losing track of what Claude Code is doing or leaving it stuck waiting for a permission.",
+        hice: "C++ firmware (animations, touch, sound and microphone in a FreeRTOS task) and a Python program that sends it Claude Code's status over USB and transcribes speech locally with Whisper. Plus a protective frame for 3D printing, designed in code.",
+        reto: "The board stopped receiving data after some resets. It was a bug in Arduino's USB driver: I reproduced it on purpose and fixed it by draining the USB buffer by hand.",
+        resultado: "It runs on my desk in 4 languages (Spanish, English, Chinese and Catalan), and 8 out of 8 forced resets now recover on their own.",
       },
     },
     granja: {

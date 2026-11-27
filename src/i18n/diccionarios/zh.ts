@@ -59,10 +59,10 @@ const zh: Diccionario = {
     intro:
       "我从硬件和网络起步，逐渐转向软件，所以无论是数据库还是 Linux 服务器，我都能上手。我的大部分知识都是在搭建真实项目的过程中学到的。",
     stack: [
-      { grupo: "编程语言", items: ["C", "Java", "Python", "JavaScript", "TypeScript", "SQL", "HTML 与 CSS"] },
+      { grupo: "编程语言", items: ["C", "C++", "Java", "Python", "JavaScript", "TypeScript", "SQL", "HTML 与 CSS"] },
       { grupo: "Web", items: ["Next.js", "React", "Tailwind CSS", "GSAP", "Three.js"] },
       { grupo: "数据与云", items: ["PostgreSQL", "Supabase", "Redis", "Prisma", "NumPy 与 pandas", "Vercel"] },
-      { grupo: "系统与工具", items: ["Linux", "Shell", "Git 与 GitHub", "REST API", "Ollama（本地 AI）"] },
+      { grupo: "系统与工具", items: ["Linux", "Shell", "Git 与 GitHub", "REST API", "Ollama（本地 AI）", "ESP32 (PlatformIO)"] },
     ],
     formacion: [
       {
@@ -94,6 +94,7 @@ const zh: Diccionario = {
       { titulo: "运动", texto: "正在备战铁人三项：健身、跑步和骑行。" },
     ],
     ahora: [
+      "正在制作 Clawd：一个跟随 Claude Code 的 ESP32-S3 桌面宠物。",
       "正在完成 Libft，准备在 42 的答辩。",
       "就读 DAM 一年级：编程、数据库和系统。",
       "打磨这个作品集和我的项目（教育平台和自动化视频）。",
@@ -136,6 +137,19 @@ const zh: Diccionario = {
         hice: "三状态（主队、客队、死球）隐马尔可夫模型，用 Viterbi 解码，结合三类线索：与球的距离、球队阵型和死球信号。",
         reto: "只用其他比赛来调整 12 个参数，不使用挑战赛比赛的任何标签。",
         resultado: "在 10 场预留比赛上，挑战赛指标（spellF1）从 0.408 提升到 0.528。11月17日提交。",
+      },
+    },
+    clawd: {
+      nombre: "Clawd · ESP32 桌面宠物",
+      resumen: "一块搭载 ESP32-S3 的 2.8 英寸屏幕，实时显示 Claude Code 正在做什么，不用回到电脑前就能批准它的权限请求。",
+      stack: ["C++", "ESP32-S3", "Python", "Whisper", "3D 打印"],
+      alt: "Clawd 封面：装在橙色边框里的开发板，屏幕上是 Claude Code 的像素螃蟹",
+      nota: "封面：开发板屏幕的真实截图",
+      caso: {
+        problema: "离开电脑时，既不错过 Claude Code 在做什么，也不让它卡在等待权限上。",
+        hice: "C++ 固件（动画、触摸、声音和麦克风放在一个 FreeRTOS 任务里），以及一个 Python 程序：通过 USB 把 Claude Code 的状态发给开发板，并用 Whisper 在本地转写语音。另外还有一个用代码设计、可 3D 打印的保护边框。",
+        reto: "开发板在某些重启后不再接收数据。原因是 Arduino 的 USB 驱动有缺陷：我故意复现了这个问题，并通过手动清空 USB 缓冲区解决了它。",
+        resultado: "已在我的桌上运行，支持 4 种语言（西班牙语、英语、中文和加泰罗尼亚语），8 次强制重启全部自动恢复。",
       },
     },
     granja: {

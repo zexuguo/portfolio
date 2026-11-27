@@ -59,10 +59,10 @@ const es: Diccionario = {
     intro:
       "Empecé por el hardware y las redes y fui acabando en el software, así que me manejo igual con una base de datos que con un servidor Linux. Casi todo lo que sé lo he aprendido montando proyectos reales.",
     stack: [
-      { grupo: "Lenguajes", items: ["C", "Java", "Python", "JavaScript", "TypeScript", "SQL", "HTML y CSS"] },
+      { grupo: "Lenguajes", items: ["C", "C++", "Java", "Python", "JavaScript", "TypeScript", "SQL", "HTML y CSS"] },
       { grupo: "Web", items: ["Next.js", "React", "Tailwind CSS", "GSAP", "Three.js"] },
       { grupo: "Datos y nube", items: ["PostgreSQL", "Supabase", "Redis", "Prisma", "NumPy y pandas", "Vercel"] },
-      { grupo: "Sistemas y herramientas", items: ["Linux", "Shell", "Git y GitHub", "APIs REST", "Ollama (IA local)"] },
+      { grupo: "Sistemas y herramientas", items: ["Linux", "Shell", "Git y GitHub", "APIs REST", "Ollama (IA local)", "ESP32 (PlatformIO)"] },
     ],
     formacion: [
       {
@@ -94,6 +94,7 @@ const es: Diccionario = {
       { titulo: "Deporte", texto: "Entreno para triatlón: gimnasio, running y ciclismo." },
     ],
     ahora: [
+      "Construyendo Clawd, una mascota de escritorio con una ESP32-S3 que sigue a Claude Code.",
       "Terminando Libft y preparando su defensa en 42.",
       "Cursando 1.º de DAM: programación, bases de datos y sistemas.",
       "Puliendo este portfolio y mis proyectos (plataforma educativa y vídeo automático).",
@@ -136,6 +137,19 @@ const es: Diccionario = {
         hice: "Un modelo oculto de Markov de tres estados (local, visitante, balón parado) decodificado con Viterbi, con tres pistas: cercanía al balón, forma de los equipos y señales de balón parado.",
         reto: "Ajustar los 12 parámetros solo con otros partidos, sin usar ninguna etiqueta del partido del reto.",
         resultado: "En 10 partidos reservados, la métrica del reto (spellF1) pasa de 0,408 a 0,528. Entrega el 17 de noviembre.",
+      },
+    },
+    clawd: {
+      nombre: "Clawd · mascota de escritorio con ESP32",
+      resumen: "Una pantalla de 2,8″ con una ESP32-S3 que enseña qué está haciendo Claude Code y deja aprobar sus permisos sin volver al ordenador.",
+      stack: ["C++", "ESP32-S3", "Python", "Whisper", "Impresión 3D"],
+      alt: "Portada de Clawd: la placa dentro de su marco naranja, con el cangrejo pixelado de Claude Code en la pantalla",
+      nota: "Portada: captura real de la pantalla de la placa",
+      caso: {
+        problema: "Apartarme del ordenador sin perder de vista lo que hace Claude Code ni dejarlo parado esperando un permiso.",
+        hice: "Firmware en C++ (animaciones, táctil, sonido y micrófono en una tarea de FreeRTOS) y un programa en Python que le pasa por USB el estado de Claude Code y transcribe la voz en local con Whisper. Además, un marco protector para imprimir en 3D, diseñado con código.",
+        reto: "La placa dejaba de recibir datos después de algunos reinicios. Era un fallo del driver USB de Arduino: lo reproduje a propósito y lo arreglé vaciando a mano el búfer del USB.",
+        resultado: "Funciona en mi mesa en 4 idiomas (español, inglés, chino y catalán), y 8 de 8 reinicios forzados se recuperan solos.",
       },
     },
     granja: {

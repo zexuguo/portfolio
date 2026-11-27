@@ -2,6 +2,7 @@
 export const PROYECTOS = [
   { id: "terra-vista", imagen: "/proyectos/portada-terra-vista.webp", href: "https://logos-space-apps-2026.vercel.app" },
   { id: "kronos", imagen: "/proyectos/portada-kronos.webp" },
+  { id: "clawd", imagen: "/proyectos/portada-clawd.webp", href: "https://github.com/zexuguo/mascota_esp32/tree/clawd" },
   { id: "granja", imagen: "/proyectos/portada-granja.webp", href: "https://granja-codigo.vercel.app" },
   { id: "crm-leads", imagen: "/proyectos/portada-crm-leads.webp" },
   { id: "taller-crm", imagen: "/proyectos/portada-taller-crm.webp" },

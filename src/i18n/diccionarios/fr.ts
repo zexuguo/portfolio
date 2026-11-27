@@ -59,10 +59,10 @@ const fr: Diccionario = {
     intro:
       "J’ai commencé par le matériel et les réseaux avant de glisser vers le logiciel : je suis donc aussi à l’aise avec une base de données qu’avec un serveur Linux. Presque tout ce que je sais, je l’ai appris en montant de vrais projets.",
     stack: [
-      { grupo: "Langages", items: ["C", "Java", "Python", "JavaScript", "TypeScript", "SQL", "HTML et CSS"] },
+      { grupo: "Langages", items: ["C", "C++", "Java", "Python", "JavaScript", "TypeScript", "SQL", "HTML et CSS"] },
       { grupo: "Web", items: ["Next.js", "React", "Tailwind CSS", "GSAP", "Three.js"] },
       { grupo: "Données et cloud", items: ["PostgreSQL", "Supabase", "Redis", "Prisma", "NumPy et pandas", "Vercel"] },
-      { grupo: "Systèmes et outils", items: ["Linux", "Shell", "Git et GitHub", "API REST", "Ollama (IA locale)"] },
+      { grupo: "Systèmes et outils", items: ["Linux", "Shell", "Git et GitHub", "API REST", "Ollama (IA locale)", "ESP32 (PlatformIO)"] },
     ],
     formacion: [
       {
@@ -94,6 +94,7 @@ const fr: Diccionario = {
       { titulo: "Sport", texto: "Je m’entraîne pour le triathlon : salle de sport, course à pied et vélo." },
     ],
     ahora: [
+      "Je construis Clawd, une mascotte de bureau avec un ESP32-S3 qui suit Claude Code.",
       "Je termine Libft et je prépare sa soutenance à 42.",
       "En 1re année de DAM : programmation, bases de données et systèmes.",
       "Je peaufine ce portfolio et mes projets (plateforme éducative et vidéo automatisée).",
@@ -136,6 +137,19 @@ const fr: Diccionario = {
         hice: "Un modèle de Markov caché à trois états (domicile, extérieur, ballon arrêté) décodé avec Viterbi, à partir de trois indices : proximité du ballon, organisation des équipes et signaux de phase arrêtée.",
         reto: "Ajuster les 12 paramètres uniquement sur d’autres matchs, sans utiliser la moindre étiquette du match du défi.",
         resultado: "Sur 10 matchs mis de côté, la métrique du défi (spellF1) passe de 0,408 à 0,528. Rendu le 17 novembre.",
+      },
+    },
+    clawd: {
+      nombre: "Clawd · mascotte de bureau avec ESP32",
+      resumen: "Un écran de 2,8″ avec un ESP32-S3 qui montre ce que fait Claude Code et permet d’approuver ses demandes d’autorisation sans revenir à l’ordinateur.",
+      stack: ["C++", "ESP32-S3", "Python", "Whisper", "Impression 3D"],
+      alt: "Couverture de Clawd : la carte dans son cadre orange, avec le crabe en pixel art de Claude Code à l’écran",
+      nota: "Couverture : capture réelle de l’écran de la carte",
+      caso: {
+        problema: "M’éloigner de l’ordinateur sans perdre de vue ce que fait Claude Code ni le laisser bloqué en attente d’une autorisation.",
+        hice: "Un firmware en C++ (animations, tactile, son et micro dans une tâche FreeRTOS) et un programme Python qui lui envoie l’état de Claude Code par USB et transcrit la voix en local avec Whisper. En plus, un cadre de protection à imprimer en 3D, conçu en code.",
+        reto: "La carte cessait de recevoir des données après certains redémarrages. C’était un bug du pilote USB d’Arduino : je l’ai reproduit volontairement et corrigé en vidant à la main le tampon USB.",
+        resultado: "Il fonctionne sur mon bureau en 4 langues (espagnol, anglais, chinois et catalan), et 8 redémarrages forcés sur 8 se rétablissent seuls.",
       },
     },
     granja: {

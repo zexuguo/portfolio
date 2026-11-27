@@ -9,7 +9,7 @@ export const GITHUB = "https://github.com/zexuguo";
 export const SITE_URL = "https://portfolio-eta-flame-qgz8fcktoj.vercel.app";
 
 /** Cifras comprobables (salen de proyectos y del bloque técnico); su texto va en el diccionario, en el mismo orden. */
-export const CIFRAS = [7, 2, 305, 43];
+export const CIFRAS = [8, 2, 305, 43];
 
 /** Fotos reales (de LinkedIn). alt y pie van en el diccionario. */
 export const FOTOS = {

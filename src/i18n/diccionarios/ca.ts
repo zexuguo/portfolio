@@ -59,10 +59,10 @@ const ca: Diccionario = {
     intro:
       "Vaig començar pel maquinari i les xarxes i he anat a parar al programari, així que em moc igual de bé amb una base de dades que amb un servidor Linux. Gairebé tot el que sé ho he après muntant projectes reals.",
     stack: [
-      { grupo: "Llenguatges", items: ["C", "Java", "Python", "JavaScript", "TypeScript", "SQL", "HTML i CSS"] },
+      { grupo: "Llenguatges", items: ["C", "C++", "Java", "Python", "JavaScript", "TypeScript", "SQL", "HTML i CSS"] },
       { grupo: "Web", items: ["Next.js", "React", "Tailwind CSS", "GSAP", "Three.js"] },
       { grupo: "Dades i núvol", items: ["PostgreSQL", "Supabase", "Redis", "Prisma", "NumPy i pandas", "Vercel"] },
-      { grupo: "Sistemes i eines", items: ["Linux", "Shell", "Git i GitHub", "API REST", "Ollama (IA local)"] },
+      { grupo: "Sistemes i eines", items: ["Linux", "Shell", "Git i GitHub", "API REST", "Ollama (IA local)", "ESP32 (PlatformIO)"] },
     ],
     formacion: [
       {
@@ -94,6 +94,7 @@ const ca: Diccionario = {
       { titulo: "Esport", texto: "Entreno per a triatló: gimnàs, córrer i ciclisme." },
     ],
     ahora: [
+      "Construint Clawd, una mascota d'escriptori amb una ESP32-S3 que segueix Claude Code.",
       "Acabant Libft i preparant-ne la defensa a 42.",
       "Fent 1r de DAM: programació, bases de dades i sistemes.",
       "Polint aquest portfolio i els meus projectes (plataforma educativa i vídeo automàtic).",
@@ -136,6 +137,19 @@ const ca: Diccionario = {
         hice: "Un model ocult de Markov de tres estats (local, visitant, pilota aturada) descodificat amb Viterbi, amb tres pistes: proximitat a la pilota, forma dels equips i senyals de pilota aturada.",
         reto: "Ajustar els 12 paràmetres només amb altres partits, sense fer servir cap etiqueta del partit del repte.",
         resultado: "En 10 partits reservats, la mètrica del repte (spellF1) passa de 0,408 a 0,528. Lliurament el 17 de novembre.",
+      },
+    },
+    clawd: {
+      nombre: "Clawd · mascota d'escriptori amb ESP32",
+      resumen: "Una pantalla de 2,8″ amb una ESP32-S3 que mostra què està fent Claude Code i permet aprovar-ne els permisos sense tornar a l'ordinador.",
+      stack: ["C++", "ESP32-S3", "Python", "Whisper", "Impressió 3D"],
+      alt: "Portada de Clawd: la placa dins del seu marc taronja, amb el cranc pixelat de Claude Code a la pantalla",
+      nota: "Portada: captura real de la pantalla de la placa",
+      caso: {
+        problema: "Allunyar-me de l'ordinador sense perdre de vista què fa Claude Code ni deixar-lo aturat esperant un permís.",
+        hice: "Firmware en C++ (animacions, tàctil, so i micròfon en una tasca de FreeRTOS) i un programa en Python que li passa per USB l'estat de Claude Code i transcriu la veu en local amb Whisper. A més, un marc protector per imprimir en 3D, dissenyat amb codi.",
+        reto: "La placa deixava de rebre dades després d'alguns reinicis. Era un error del driver USB d'Arduino: el vaig reproduir a propòsit i el vaig arreglar buidant a mà el búfer de l'USB.",
+        resultado: "Funciona a la meva taula en 4 idiomes (castellà, anglès, xinès i català), i 8 de 8 reinicis forçats es recuperen sols.",
       },
     },
     granja: {

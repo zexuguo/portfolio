@@ -59,10 +59,10 @@ const de: Diccionario = {
     intro:
       "Angefangen habe ich bei Hardware und Netzwerken und bin nach und nach bei der Software gelandet – mit einer Datenbank komme ich deshalb genauso zurecht wie mit einem Linux-Server. Fast alles, was ich kann, habe ich mir mit echten Projekten beigebracht.",
     stack: [
-      { grupo: "Sprachen", items: ["C", "Java", "Python", "JavaScript", "TypeScript", "SQL", "HTML und CSS"] },
+      { grupo: "Sprachen", items: ["C", "C++", "Java", "Python", "JavaScript", "TypeScript", "SQL", "HTML und CSS"] },
       { grupo: "Web", items: ["Next.js", "React", "Tailwind CSS", "GSAP", "Three.js"] },
       { grupo: "Daten und Cloud", items: ["PostgreSQL", "Supabase", "Redis", "Prisma", "NumPy und pandas", "Vercel"] },
-      { grupo: "Systeme und Tools", items: ["Linux", "Shell", "Git und GitHub", "REST-APIs", "Ollama (lokale KI)"] },
+      { grupo: "Systeme und Tools", items: ["Linux", "Shell", "Git und GitHub", "REST-APIs", "Ollama (lokale KI)", "ESP32 (PlatformIO)"] },
     ],
     formacion: [
       {
@@ -94,6 +94,7 @@ const de: Diccionario = {
       { titulo: "Sport", texto: "Ich trainiere für den Triathlon: Fitnessstudio, Laufen und Radfahren." },
     ],
     ahora: [
+      "Clawd bauen, ein Schreibtisch-Maskottchen mit einem ESP32-S3, das Claude Code folgt.",
       "Libft abschließen und die Verteidigung an der 42 vorbereiten.",
       "1. Jahr DAM: Programmierung, Datenbanken und Systeme.",
       "Dieses Portfolio und meine Projekte verfeinern (Lernplattform und automatisierte Videos).",
@@ -136,6 +137,19 @@ const de: Diccionario = {
         hice: "Ein Hidden-Markov-Modell mit drei Zuständen (Heim, Gast, ruhender Ball), dekodiert mit Viterbi, gestützt auf drei Signale: Nähe zum Ball, Formation der Teams und Hinweise auf Standardsituationen.",
         reto: "Die 12 Parameter nur mit anderen Spielen abzustimmen, ohne ein einziges Label aus dem Spiel der Challenge zu verwenden.",
         resultado: "In 10 zurückgehaltenen Spielen steigt die Metrik der Challenge (spellF1) von 0,408 auf 0,528. Abgabe am 17. November.",
+      },
+    },
+    clawd: {
+      nombre: "Clawd · Schreibtisch-Maskottchen mit ESP32",
+      resumen: "Ein 2,8″-Display mit einem ESP32-S3, das zeigt, was Claude Code gerade macht, und mit dem ich Berechtigungsanfragen freigebe, ohne zum Computer zurückzugehen.",
+      stack: ["C++", "ESP32-S3", "Python", "Whisper", "3D-Druck"],
+      alt: "Titelbild von Clawd: die Platine in ihrem orangefarbenen Rahmen, mit der Pixel-Krabbe von Claude Code auf dem Display",
+      nota: "Titelbild: echter Screenshot des Displays der Platine",
+      caso: {
+        problema: "Vom Computer weggehen, ohne aus den Augen zu verlieren, was Claude Code tut, und ohne es auf eine Freigabe warten zu lassen.",
+        hice: "Firmware in C++ (Animationen, Touch, Ton und Mikrofon in einem FreeRTOS-Task) und ein Python-Programm, das per USB den Status von Claude Code schickt und Sprache lokal mit Whisper transkribiert. Dazu ein Schutzrahmen für den 3D-Druck, in Code entworfen.",
+        reto: "Nach manchen Neustarts empfing die Platine keine Daten mehr. Es war ein Fehler im USB-Treiber von Arduino: Ich habe ihn absichtlich reproduziert und behoben, indem der USB-Puffer von Hand geleert wird.",
+        resultado: "Läuft auf meinem Schreibtisch in 4 Sprachen (Spanisch, Englisch, Chinesisch und Katalanisch), und 8 von 8 erzwungenen Neustarts erholen sich von selbst.",
       },
     },
     granja: {

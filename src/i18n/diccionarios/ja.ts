@@ -59,10 +59,10 @@ const ja: Diccionario = {
     intro:
       "ハードウェアとネットワークから始めて、だんだんソフトウェアに移ってきました。そのため、データベースでも Linux サーバーでも同じように扱えます。知識のほとんどは、実際のプロジェクトを組み立てる中で身につけたものです。",
     stack: [
-      { grupo: "言語", items: ["C", "Java", "Python", "JavaScript", "TypeScript", "SQL", "HTML・CSS"] },
+      { grupo: "言語", items: ["C", "C++", "Java", "Python", "JavaScript", "TypeScript", "SQL", "HTML・CSS"] },
       { grupo: "Web", items: ["Next.js", "React", "Tailwind CSS", "GSAP", "Three.js"] },
       { grupo: "データ・クラウド", items: ["PostgreSQL", "Supabase", "Redis", "Prisma", "NumPy・pandas", "Vercel"] },
-      { grupo: "システム・ツール", items: ["Linux", "Shell", "Git・GitHub", "REST API", "Ollama（ローカル AI）"] },
+      { grupo: "システム・ツール", items: ["Linux", "Shell", "Git・GitHub", "REST API", "Ollama（ローカル AI）", "ESP32 (PlatformIO)"] },
     ],
     formacion: [
       {
@@ -94,6 +94,7 @@ const ja: Diccionario = {
       { titulo: "スポーツ", texto: "トライアスロンに向けてトレーニング中：ジム、ランニング、サイクリング。" },
     ],
     ahora: [
+      "Claude Code の動きを見せる ESP32-S3 のデスクマスコット「Clawd」を制作中。",
       "Libft を仕上げ、42 でのディフェンス（口頭審査）を準備中。",
       "DAM の1年次に在籍中：プログラミング、データベース、システム。",
       "このポートフォリオと自分のプロジェクト（教育プラットフォーム、自動動画生成）を磨いています。",
@@ -136,6 +137,19 @@ const ja: Diccionario = {
         hice: "3状態（ホーム、アウェイ、セットプレー）の隠れマルコフモデルを Viterbi で復号。手がかりは、ボールとの距離、チームの陣形、セットプレーの兆候の3つ。",
         reto: "課題の試合のラベルは一切使わず、ほかの試合だけで12個のパラメータを調整すること。",
         resultado: "評価用に取っておいた10試合で、課題の指標（spellF1）が 0.408 から 0.528 に向上。提出は11月17日。",
+      },
+    },
+    clawd: {
+      nombre: "Clawd · ESP32 のデスクマスコット",
+      resumen: "ESP32-S3 と 2.8 インチ画面で、Claude Code がいま何をしているかを表示し、パソコンに戻らずに権限リクエストを承認できるデバイス。",
+      stack: ["C++", "ESP32-S3", "Python", "Whisper", "3D プリント"],
+      alt: "Clawd の表紙：オレンジ色のフレームに収めたボード。画面には Claude Code のドット絵のカニ",
+      nota: "表紙：ボード画面の実際のスクリーンショット",
+      caso: {
+        problema: "パソコンから離れても、Claude Code の作業状況を見失わず、権限待ちで止めたままにしないこと。",
+        hice: "C++ のファームウェア（アニメーション、タッチ、サウンド、マイクを FreeRTOS のタスクで処理）と、USB で Claude Code の状態を送り、Whisper で音声をローカルで文字起こしする Python プログラム。さらに、コードで設計した 3D プリント用の保護フレーム。",
+        reto: "一部の再起動のあと、ボードがデータを受信しなくなった。原因は Arduino の USB ドライバーの不具合。意図的に再現し、USB のバッファを手動で空にすることで解決した。",
+        resultado: "4 言語（スペイン語、英語、中国語、カタルーニャ語）で自分の机で動作中。強制再起動 8 回中 8 回とも自動で復帰する。",
       },
     },
     granja: {

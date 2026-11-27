@@ -59,10 +59,10 @@ const ko: Diccionario = {
     intro:
       "하드웨어와 네트워크로 시작해 점점 소프트웨어로 옮겨 왔기 때문에, 데이터베이스든 Linux 서버든 똑같이 다룰 수 있습니다. 아는 것 대부분은 실제 프로젝트를 만들면서 배웠습니다.",
     stack: [
-      { grupo: "언어", items: ["C", "Java", "Python", "JavaScript", "TypeScript", "SQL", "HTML, CSS"] },
+      { grupo: "언어", items: ["C", "C++", "Java", "Python", "JavaScript", "TypeScript", "SQL", "HTML, CSS"] },
       { grupo: "웹", items: ["Next.js", "React", "Tailwind CSS", "GSAP", "Three.js"] },
       { grupo: "데이터와 클라우드", items: ["PostgreSQL", "Supabase", "Redis", "Prisma", "NumPy, pandas", "Vercel"] },
-      { grupo: "시스템과 도구", items: ["Linux", "Shell", "Git, GitHub", "REST API", "Ollama(로컬 AI)"] },
+      { grupo: "시스템과 도구", items: ["Linux", "Shell", "Git, GitHub", "REST API", "Ollama(로컬 AI)", "ESP32 (PlatformIO)"] },
     ],
     formacion: [
       {
@@ -94,6 +94,7 @@ const ko: Diccionario = {
       { titulo: "운동", texto: "철인 3종 경기를 준비 중입니다: 헬스, 러닝, 사이클." },
     ],
     ahora: [
+      "Claude Code를 따라가는 ESP32-S3 데스크 마스코트 Clawd를 만들고 있습니다.",
       "Libft를 마무리하고 42에서의 디펜스(평가)를 준비하고 있습니다.",
       "DAM 1학년 재학 중: 프로그래밍, 데이터베이스, 시스템.",
       "이 포트폴리오와 제 프로젝트(교육 플랫폼, 자동 영상 제작)를 다듬고 있습니다.",
@@ -136,6 +137,19 @@ const ko: Diccionario = {
         hice: "세 가지 상태(홈, 원정, 세트피스)의 은닉 마르코프 모델을 Viterbi로 디코딩하고, 공과의 거리, 팀 대형, 세트피스 신호라는 세 가지 단서를 사용했습니다.",
         reto: "과제 경기의 레이블은 전혀 쓰지 않고 다른 경기만으로 12개의 파라미터를 조정하는 것.",
         resultado: "따로 남겨 둔 10경기에서 과제 지표(spellF1)가 0.408에서 0.528로 올랐습니다. 11월 17일 제출.",
+      },
+    },
+    clawd: {
+      nombre: "Clawd · ESP32 데스크 마스코트",
+      resumen: "ESP32-S3와 2.8인치 화면으로 Claude Code가 지금 무엇을 하는지 보여 주고, 컴퓨터로 돌아가지 않고도 권한 요청을 승인할 수 있는 장치입니다.",
+      stack: ["C++", "ESP32-S3", "Python", "Whisper", "3D 프린팅"],
+      alt: "Clawd 표지: 주황색 프레임 안의 보드, 화면에는 Claude Code의 픽셀 아트 게",
+      nota: "표지: 보드 화면의 실제 스크린샷",
+      caso: {
+        problema: "컴퓨터에서 떨어져 있어도 Claude Code가 하는 일을 놓치지 않고, 권한을 기다리며 멈춰 있지 않게 하는 것.",
+        hice: "C++ 펌웨어(애니메이션, 터치, 소리, 마이크를 FreeRTOS 태스크로 처리)와, USB로 Claude Code의 상태를 보내고 Whisper로 음성을 로컬에서 받아쓰는 Python 프로그램. 그리고 코드로 설계한 3D 프린팅용 보호 프레임.",
+        reto: "일부 재시작 후 보드가 데이터를 더 이상 받지 못했습니다. Arduino USB 드라이버의 버그였습니다. 일부러 재현한 뒤 USB 버퍼를 직접 비우는 방식으로 해결했습니다.",
+        resultado: "제 책상에서 4개 언어(스페인어, 영어, 중국어, 카탈루냐어)로 작동하며, 강제 재시작 8번 중 8번 모두 스스로 복구됩니다.",
       },
     },
     granja: {
