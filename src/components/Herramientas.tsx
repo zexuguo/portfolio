@@ -37,7 +37,7 @@ export default function Herramientas({ t }: { t: Diccionario }) {
       </div>
       </div>
 
-      <div className="mt-16 grid gap-x-10 gap-y-10 px-4 sm:grid-cols-2 sm:px-6 md:mt-24 md:px-10 lg:grid-cols-4">
+      <div className="mt-16 grid gap-x-10 gap-y-10 px-4 sm:grid-cols-2 sm:px-6 md:mt-24 md:px-10 lg:grid-cols-3 xl:grid-cols-5">
         {TECNICO.stack.map((g) => (
           <div key={g.grupo} data-reveal>
             <h3 className="meta">{g.grupo}</h3>
@@ -55,7 +55,7 @@ export default function Herramientas({ t }: { t: Diccionario }) {
             <li key={f.titulo} className="grid gap-3 border-t border-filete py-8 md:grid-cols-12 md:gap-10" data-reveal>
               <p className="text-[clamp(1.6rem,2.6vw,2.4rem)] font-light leading-[1.05] tracking-[-0.03em] md:col-span-5">{f.titulo}</p>
               <p className="font-mono text-xs leading-relaxed text-gris md:col-span-3 md:pt-2">{f.lugar}</p>
-              <p className="text-base leading-relaxed text-papel/75 md:col-span-4">{f.texto}</p>
+              {f.texto && <p className="text-base leading-relaxed text-papel/75 md:col-span-4">{f.texto}</p>}
             </li>
           ))}
         </ul>

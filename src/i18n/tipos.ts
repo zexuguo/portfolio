@@ -26,9 +26,8 @@ export interface Diccionario {
     trabajoTitulo: string;
     verEnVivo: string;
     abrir: string;
-    /** «Abrir {titulo} en una pestaña nueva» */
-    abrirEn: string;
-    casoEstudio: string;
+    indice: string;
+    cerrar: string;
     caso: { problema: string; hice: string; reto: string; resultado: string };
     tambien: string;
     herramientasTitulo: string;

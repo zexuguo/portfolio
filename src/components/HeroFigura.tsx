@@ -79,7 +79,7 @@ export default function HeroFigura({ nombre, foto }: { nombre: string; foto: { s
         </span>
       </div>
 
-      <div className="intro-foto absolute inset-x-0 top-[44svh] flex justify-center [perspective:1400px] md:top-[38svh]">
+      <div className="intro-foto absolute inset-x-0 top-[40svh] flex justify-center [perspective:1400px] md:top-[38svh]">
         <div ref={fig} className="will-change-transform">
           <div className="relative w-[min(56vw,34svh)] overflow-hidden rounded-t-full rounded-b-[22px] bg-tinta-2 shadow-[0_40px_90px_-20px_rgba(0,0,0,0.95)] ring-1 ring-white/15 md:w-[min(22vw,36svh)]">
             <Image

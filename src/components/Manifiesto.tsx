@@ -40,7 +40,7 @@ export default function Manifiesto({ t, idioma }: { t: Diccionario; idioma: Idio
         ))}
       </p>
 
-      <dl className="mt-24 grid grid-cols-2 gap-x-6 gap-y-12 border-t border-filete pt-10 md:mt-36 md:grid-cols-4">
+      <dl className="mt-24 grid grid-cols-2 gap-x-6 gap-y-12 border-t border-filete pt-10 md:mt-36 md:grid-cols-3">
         {CIFRAS.map((n, i) => ({ n, texto: t.cifras[i] })).map((c) => (
           <div key={c.texto} data-reveal>
             <dt className="sr-only">{c.texto}</dt>
