@@ -42,3 +42,6 @@ next-env.d.ts
 
 # CV con teléfono y código postal: nunca al repo (todo lo de public/ se publica en la web)
 public/cv-*.pdf
+
+# láminas de proyecto: renders intermedios
+scripts/obras/.tmp/

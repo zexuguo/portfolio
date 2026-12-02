@@ -49,8 +49,9 @@ export const viewport: Viewport = {
 /**
  * Antes de pintar: si se permite movimiento, marca <html class="motion"> para que la entrada
  * empiece oculta (sin parpadeo). Red de seguridad: a los 4 s se quita aunque GSAP no llegue.
+ * «anima» se queda: activa la tira de proyectos (sin ella se ven en cuadrícula).
  */
-const PREPARAR_MOVIMIENTO = `(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('motion');setTimeout(function(){d.classList.remove('motion')},4000)}}catch(e){}})();`;
+const PREPARAR_MOVIMIENTO = `(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('motion','anima');setTimeout(function(){d.classList.remove('motion')},4000)}}catch(e){}})();`;
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;

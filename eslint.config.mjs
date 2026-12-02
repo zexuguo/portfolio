@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Kit isométrico de terceros (MIT), copiado tal cual
+    "scripts/obras/kit/**",
+    "scripts/obras/.tmp/**",
   ]),
 ]);
 

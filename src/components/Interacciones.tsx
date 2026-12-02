@@ -61,7 +61,7 @@ export default function Interacciones() {
     const evaluar = (t: Element | null, cx: number, cy: number) => {
       // cursor: etiqueta > enlace > normal
       const conEtiqueta = t?.closest<HTMLElement>("[data-cursor]");
-      const enlace = t?.closest("a, button, summary, [role=button]");
+      const enlace = t?.closest("a, button:not(.fila), summary, [role=button]");
       if (conEtiqueta) { et.textContent = conEtiqueta.dataset.cursor ?? ""; a.dataset.modo = "etiqueta"; ts = 1; }
       else if (enlace) { a.dataset.modo = "enlace"; ts = 1; }
       else { a.dataset.modo = "normal"; ts = 1; }

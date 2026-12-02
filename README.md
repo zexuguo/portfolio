@@ -1,24 +1,26 @@
 # Portfolio — Zexu Guo
 
-Portfolio interactivo: una historia contada haciendo scroll sobre una silueta. Cada parte del cuerpo abre una sección:
+Portfolio de una página: portada, qué hago, proyectos, herramientas, sobre mí y contacto.
 
-| Parte | Sección |
+La sección de proyectos (`Trabajo.tsx`) tiene tres piezas:
+
+| Pieza | Componente |
 |---|---|
-| Corazón | Quién soy |
-| Cerebro | Lo que sé (formación y tecnologías) |
-| Manos | Proyectos |
-| Piernas | Constancia (triatlón) |
-| Ojos | Hacia dónde voy y contacto |
+| Al llegar, las imágenes salen en anillo, se juntan y se despliegan en una tira que se recorre con el scroll | `Pelicula.tsx` |
+| Índice con la barra que sigue al ratón | `Indice.tsx` |
+| Ficha a pantalla completa; la imagen crece desde donde la pulsas (View Transitions) | `Fichas.tsx` |
+
+Con `prefers-reduced-motion` la tira es una cuadrícula normal.
 
 ## Stack
 
-Next.js (App Router), React, TypeScript, Tailwind CSS y GSAP ScrollTrigger. En móvil las secciones se apilan sin zoom.
+Next.js (App Router), React, TypeScript, Tailwind CSS y GSAP ScrollTrigger.
 
 ## Editar el contenido
 
-Todo el texto vive en `src/data/sections.ts`. La silueta está en `src/components/Silhouette.tsx`.
-
-Los botones de llamada a la acción sin `href` no se muestran, así que se puede dejar uno preparado sin que aparezca un enlace roto.
+- **Textos**: `src/i18n/diccionarios/` (ver «Idiomas»).
+- **Proyectos**: `src/data/proyectos.ts` y su texto en cada diccionario.
+- **Imágenes**: cada proyecto tiene dos. `portada-<id>.webp` es la del carrusel de la portada (ruta `/portadas` en desarrollo). `obra-<id>.webp` es la lámina técnica de la sección de proyectos: el proyecto dibujado como un objeto isométrico sobre la misma peana, con fondo de color, número de serie y datos técnicos. Se generan con `node scripts/obras/hacer.mjs [id…]` (una figura por proyecto en `scripts/obras/figuras/`, piezas comunes en `scripts/obras/comun.mjs`, kit isométrico MIT en `scripts/obras/kit/`). Las etiquetas van en inglés técnico para valer en los 10 idiomas y solo llevan datos del caso de estudio.
 
 ## Desarrollo
 

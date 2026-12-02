@@ -6,11 +6,13 @@ import Trabajo from "@/components/Trabajo";
 import Herramientas from "@/components/Herramientas";
 import SobreMi from "@/components/SobreMi";
 import Contacto from "@/components/Contacto";
+import Fichas from "@/components/Fichas";
 import Motion from "@/components/Motion";
 import Interacciones from "@/components/Interacciones";
 import { GITHUB, LINKEDIN, SITE_URL } from "@/data/contenido";
 import { IDIOMAS, esIdioma } from "@/i18n/config";
 import { diccionario } from "@/i18n";
+import { proyectos } from "@/lib/proyectos";
 
 /** Orden: portada → qué hago → trabajo → herramientas → quién soy → contacto. */
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -46,6 +48,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <SobreMi t={t} />
       </main>
       <Contacto t={t} idioma={lang} />
+      <Fichas proyectos={proyectos(t)} t={{ caso: t.ui.caso, verEnVivo: t.ui.verEnVivo, cerrar: t.ui.cerrar }} />
       <Motion />
       <Interacciones />
     </>
